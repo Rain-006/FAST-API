@@ -1,0 +1,6 @@
+Django>=5.0
+djangorestframework
+drf-spectacular
+pytest
+pytest-django
+pytest-html

@@ -1,0 +1,13 @@
+from django.contrib import admin
+from django.urls import include, path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from tours.errors import not_found, server_error
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/", include("tours.urls")),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
+]
+handler404 = not_found
+handler500 = server_error
